@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>DR | Smart Delay Machine</title>
+<link rel="stylesheet" href="DRstyle.css">
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+<link rel="shortcut icon" href="DR css/logo.jpeg" style="border-radius: 50%;" type="image/x-icon">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:0px;
+  background:#ffffff;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+.app{max-width:1000px;margin:auto}
+.hero{text-align:center;margin-bottom:30px}
+.eyebrow{color:#000000;font-size:12px;letter-spacing:2px}
+.hero h1{font-size:clamp(26px,4vw,38px);margin:12px 0}
+.hero p{color:#aab5ca;line-height:1.6}
+.panel{
+  background:#ffffff;
+  border:1px solid #263854;
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 10px 35px #0004;
+}
+h2{margin-top:0;font-size:21px}
+.input-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.field{display:block}
+.field-wide{grid-column:1/-1}
+.field span{display:block;font-weight:bold;margin-bottom:9px}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #465779;
+  border-radius:8px;
+  background:#fff;
+  color:#111827;
+  font-size:15px;
+}
+.field small{display:block;color:#000000;margin-top:7px}
+.actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+button{
+  border:0;border-radius:8px;padding:13px 20px;
+  font-weight:bold;cursor:pointer;
+}
+.primary,.copy-btn{background:#2143ff;color:white}
+.secondary{background:#293954;color:white}
+button:hover{filter:brightness(1.2)}
+.error{color:#ff8585;font-size:13px}
+.result-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+}
+.result-heading p{color:#000000}
+.tempo-box{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:22px 0;
+}
+.tempo-box div{
+  background:#0048ff;border:1px solid #273751;
+  border-radius:10px;padding:15px;
+}
+.tempo-box span{display:block;color:#aab5ca;font-size:12px}
+.tempo-box strong{display:block;color:#ffffff;margin-top:8px}
+h3{margin-top:25px}
+.parameter-list{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.parameter{
+  background:#0055ff;border-radius:10px;
+  padding:16px;display:flex;
+  justify-content:space-between;gap:10px;
+}
+.parameter strong{color:#ffffff;text-align:right}
+.note,.status{color:#000000;font-size:12px;line-height:1.7}
+.status{color:#000000;text-align:center}
+footer{text-align:center;color:#77849c;font-size:12px;padding:15px}
+@media(max-width:650px){
+  .input-grid,.parameter-list{grid-template-columns:1fr}
+  .field-wide{grid-column:auto}
+  .tempo-box{grid-template-columns:1fr}
+  .panel{padding:17px}
+  .parameter{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="header">
+<a href="#"><img src="DR css/logo.jpeg" class="logo" alt="logo"></a>
+<div id="mobile">
+<button id="menu-btn">&#9776;</button>
+</div>
+<div>
+<ul id="navbar">
+<button id="close-menu" aria-label="Close menu">&times;</button>
+<li><a href="index.html" target="_blank">Home</a></li>
+<li><a href="DR Riyaz.html" target="_blank">Riyaz</a></li>
+<li><a href="DR courses.html" target="_blank">Courses</a></li>
+<!-- <li><a href="DR Products user.html" target="_blank">Products</a></li> -->
+<li><a class="active" href="Machines.html" target="_blank">DR Machines</a></li>
+<li><a href="about.html" target="_blank">About Us</a></li>
+<li><a href="Contact Us.html" target="_blank">Contact Us</a></li>
+</ul>
+</div>
+</section>
+
+<main class="app" id="delay-machine">
+
+<header class="hero">
+<div class="eyebrow">DR MUSIC MACHINES</div>
+<h1>SMART DELAY MACHINE</h1>
+<p>Tempo-synchronised delay calculations and production starting points.</p>
+</header>
+
+<section class="panel">
+<h2>Music information</h2>
+
+<div class="input-grid">
+
+<label class="field">
+<span>Song BPM</span>
+<input id="bpm" type="number" min="20" max="300" step="0.1" value="90">
+<small>Enter 20–300 BPM. BPM is interpreted as quarter-note beats per minute, including 6/8.</small>
+</label>
+
+<label class="field">
+<span>Time signature</span>
+<select id="meter">
+<option value="4" selected>4/4</option>
+<option value="3">3/4</option>
+<option value="6">6/8 (quarter-note BPM)</option>
+<option value="2">2/4</option>
+</select>
+</label>
+
+<label class="field">
+<span>Genre</span>
+<select id="genre">
+<option value="pop">Pop</option>
+<option value="hiphop">Hip Hop</option>
+<option value="trap">Trap</option>
+<option value="drill">Drill</option>
+<option value="rnb" selected>R&amp;B</option>
+<option value="soul">Soul</option>
+<option value="jazz">Jazz</option>
+<option value="rock">Rock</option>
+<option value="acoustic">Acoustic</option>
+<option value="ambient">Ambient</option>
+<option value="cinematic">Cinematic</option>
+<option value="edm">EDM</option>
+<option value="house">House</option>
+<option value="techno">Techno</option>
+<option value="dnb">Drum &amp; Bass</option>
+<option value="reggae">Reggae</option>
+<option value="afrobeats">Afrobeats</option>
+<option value="folk">Folk</option>
+<option value="lofi">Lo-Fi</option>
+<option value="punjabi">Punjabi</option>
+<option value="bollywood">Bollywood</option>
+<option value="country">Country</option>
+<option value="gospel">Gospel</option>
+</select>
+</label>
+
+<label class="field field-wide">
+<span>Vocal style</span>
+<select id="vocalStyle">
+<option value="smooth">Smooth / Melodic</option>
+<option value="breathy">Breathy</option>
+<option value="powerful">Powerful</option>
+<option value="aggressive">Aggressive</option>
+<option value="intimate">Soft / Intimate</option>
+<option value="rap">Rap</option>
+<option value="melodicRap">Melodic Rap</option>
+<option value="falsetto">Falsetto</option>
+<option value="layered">Layered / Harmonies</option>
+<option value="spoken">Spoken / Dry</option>
+</select>
+</label>
+
+</div>
+
+<div class="actions">
+<button id="generate" class="primary">GENERATE DELAY SETTINGS</button>
+<button id="reset" class="secondary">RESET</button>
+</div>
+
+<p id="error" class="error" role="alert"></p>
+</section>
+
+<section class="panel results" aria-live="polite">
+
+<div class="result-heading">
+<div>
+<div class="eyebrow">ENGINEER'S STARTING POINT</div>
+<h2>Your recommended settings</h2>
+<p id="summary">90 BPM · R&amp;B · Smooth / Melodic</p>
+</div>
+<button id="copy" class="copy-btn">COPY SETTINGS</button>
+</div>
+
+<div class="tempo-box">
+<div>
+<span>Quarter-note beat</span>
+<strong id="beatTime">666.67 ms</strong>
+</div>
+<div>
+<span>Eighth-note</span>
+<strong id="eighthTime">333.33 ms</strong>
+</div>
+<div>
+<span>One bar</span>
+<strong id="barTime">2666.67 ms</strong>
+</div>
+</div>
+
+<h3>Delay parameter ranges</h3>
+<div id="parameterList" class="parameter-list"></div>
+
+<p class="note">
+Delay time and tempo-synchronised modulation rate are calculated exactly from BPM and note divisions. Feedback is calculated from an explicitly stated -60 dB echo-decay time (T60). Genre/vocal profiles choose T60 and musical targets; they are production assumptions, not universal music-theory laws. Wet, stereo width, ping-pong, filter cutoffs and modulation depth cannot be uniquely derived from BPM, genre and vocal style alone.
+</p>
+
+<p id="status" class="status"></p>
+</section>
+
+<hr>
+<footer>© DR Music Machines · Use your ears and the mix context for final decisions.</footer>
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+/*
+CALCULATION CONVENTIONS
+
+1. BPM is quarter-note BPM for every selected time signature.
+2. Rhythmic note values are expressed in quarter-note beats.
+3. Feedback is calculated from a chosen -60 dB echo-decay time (T60):
+
+   feedbackGain = 10 ^ (-3 * delayTime / T60)
+
+4. Genre/vocal profiles are production choices, not universal music laws.
+*/
+
+const GENRES = {
+pop:{delay:[0.75,1],t60:[1.2,2.0],wet:[8,16],width:[100,125],ping:false,low:[100,180],high:[7000,11000],depth:[0,8],mod:[1,2]},
+hiphop:{delay:[0.5,1],t60:[0.7,1.4],wet:[5,12],width:[80,110],ping:false,low:[120,220],high:[6000,9500],depth:[0,5],mod:[0.5,1]},
+trap:{delay:[0.5,0.75],t60:[0.8,1.6],wet:[6,14],width:[100,135],ping:true,low:[130,230],high:[7000,10500],depth:[0,8],mod:[0.5,1]},
+drill:{delay:[0.5,1],t60:[0.6,1.2],wet:[4,10],width:[80,110],ping:false,low:[130,230],high:[6000,9000],depth:[0,4],mod:[0.5,1]},
+rnb:{delay:[0.75,1.5],t60:[1.4,2.5],wet:[10,20],width:[110,150],ping:true,low:[90,170],high:[7500,12000],depth:[3,12],mod:[1,2]},
+soul:{delay:[0.75,1.5],t60:[1.3,2.3],wet:[9,18],width:[105,140],ping:false,low:[90,170],high:[7500,11500],depth:[2,10],mod:[1,2]},
+jazz:{delay:[0.5,1],t60:[0.8,1.5],wet:[6,13],width:[90,120],ping:false,low:[80,150],high:[7000,11000],depth:[0,5],mod:[0.5,1]},
+rock:{delay:[0.5,1],t60:[0.9,1.7],wet:[7,15],width:[100,130],ping:false,low:[100,190],high:[6500,10500],depth:[1,8],mod:[0.5,1]},
+acoustic:{delay:[0.5,1],t60:[0.8,1.5],wet:[6,13],width:[90,120],ping:false,low:[80,150],high:[8000,12500],depth:[0,5],mod:[0.5,1]},
+ambient:{delay:[1.5,4],t60:[3.0,6.0],wet:[18,35],width:[130,180],ping:true,low:[70,150],high:[7500,13000],depth:[8,20],mod:[2,4]},
+cinematic:{delay:[1,2],t60:[2.0,4.0],wet:[15,30],width:[120,170],ping:true,low:[60,140],high:[7500,13000],depth:[5,15],mod:[1,2]},
+edm:{delay:[0.5,1.5],t60:[1.0,2.0],wet:[8,18],width:[110,150],ping:true,low:[110,210],high:[7500,12000],depth:[3,12],mod:[1,2]},
+house:{delay:[0.5,1],t60:[0.9,1.7],wet:[7,15],width:[105,140],ping:true,low:[100,190],high:[7000,11000],depth:[2,10],mod:[1,2]},
+techno:{delay:[0.5,1],t60:[1.0,2.0],wet:[7,16],width:[105,145],ping:true,low:[110,210],high:[7000,11000],depth:[3,12],mod:[1,2]},
+dnb:{delay:[0.5,0.75],t60:[0.6,1.3],wet:[5,12],width:[90,125],ping:false,low:[120,220],high:[6500,10000],depth:[0,6],mod:[0.5,1]},
+reggae:{delay:[0.75,1.5],t60:[1.0,1.8],wet:[7,15],width:[95,125],ping:false,low:[90,170],high:[7000,10500],depth:[2,9],mod:[1,2]},
+afrobeats:{delay:[0.5,1],t60:[0.9,1.7],wet:[7,15],width:[100,130],ping:true,low:[100,180],high:[7000,11000],depth:[1,8],mod:[1,2]},
+folk:{delay:[0.5,1],t60:[0.8,1.5],wet:[6,13],width:[90,115],ping:false,low:[80,150],high:[7500,11500],depth:[0,5],mod:[0.5,1]},
+lofi:{delay:[0.75,1.5],t60:[1.0,2.0],wet:[8,17],width:[90,125],ping:false,low:[120,220],high:[4000,8000],depth:[5,15],mod:[1,2]},
+punjabi:{delay:[0.5,1],t60:[0.9,1.7],wet:[7,15],width:[100,135],ping:true,low:[90,180],high:[7500,11500],depth:[1,9],mod:[1,2]},
+bollywood:{delay:[0.75,1.5],t60:[1.3,2.4],wet:[10,20],width:[110,150],ping:true,low:[80,160],high:[8000,12500],depth:[3,12],mod:[1,2]},
+country:{delay:[0.5,1],t60:[0.8,1.5],wet:[6,13],width:[90,120],ping:false,low:[90,160],high:[7500,11500],depth:[0,5],mod:[0.5,1]},
+gospel:{delay:[1,2],t60:[1.8,3.5],wet:[12,23],width:[115,155],ping:true,low:[80,160],high:[8000,12500],depth:[3,12],mod:[1,2]}
+};
+
+const VOCALS = {
+smooth:{decay:1,wet:1,width:1,depth:1},
+breathy:{decay:1.05,wet:0.9,width:1,depth:0.8},
+powerful:{decay:0.85,wet:0.85,width:0.95,depth:0.8},
+aggressive:{decay:0.75,wet:0.75,width:0.9,depth:0.7},
+intimate:{decay:0.7,wet:0.7,width:0.85,depth:0.65},
+rap:{decay:0.7,wet:0.65,width:0.9,depth:0.5},
+melodicRap:{decay:0.9,wet:0.85,width:1,depth:0.8},
+falsetto:{decay:1.1,wet:0.95,width:1.05,depth:1},
+layered:{decay:0.9,wet:0.8,width:1.1,depth:0.75},
+spoken:{decay:0.6,wet:0.55,width:0.8,depth:0.4}
+};
+
+const VOCAL_LABELS = {
+smooth:"Smooth / Melodic",
+breathy:"Breathy",
+powerful:"Powerful",
+aggressive:"Aggressive",
+intimate:"Soft / Intimate",
+rap:"Rap",
+melodicRap:"Melodic Rap",
+falsetto:"Falsetto",
+layered:"Layered / Harmonies",
+spoken:"Spoken / Dry"
+};
+
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const fmt=(x,d=2)=>Number(x).toFixed(d);
+const range=(a,b,unit,d=1)=>`(${fmt(a,d)}–${fmt(b,d)}) ${unit}`;
+
+function noteName(beats){
+const list=[
+[0.25,"1/16 note"],
+[1/3,"1/8-note triplet"],
+[0.5,"1/8 note"],
+[2/3,"quarter-note triplet"],
+[0.75,"dotted 1/8 note"],
+[1,"1/4 note"],
+[1.5,"dotted 1/4 note"],
+[2,"1/2 note"],
+[3,"dotted 1/2 note"],
+[4,"whole note"]
+];
+const found=list.find(([n])=>Math.abs(n-beats)<0.00001);
+return found?found[1]:`${beats} quarter-note beats`;
+}
+
+function feedbackFromT60(delayMs,t60Seconds){
+return Math.pow(10,-3*delayMs/(t60Seconds*1000))*100;
+}
+
+function renderParameter(label,value,explanation=""){
+return `<div class="parameter">
+<span>${label}${explanation?`<small style="display:block;font-weight:normal;opacity:.85;margin-top:5px">${explanation}</small>`:""}</span>
+<strong>${value}</strong>
+</div>`;
+}
+
+function calculateRecommendations(){
+
+const bpm=Number($("bpm").value);
+const meter=Number($("meter").value);
+const genreKey=$("genre").value;
+const vocalKey=$("vocalStyle").value;
+
+if(!Number.isFinite(bpm)||bpm<20||bpm>300){
+$("error").textContent="Enter a valid BPM between 20 and 300.";
+return;
+}
+
+$("error").textContent="";
+
+const profile=GENRES[genreKey];
+const vocal=VOCALS[vocalKey];
+
+// Exact quarter-note duration.
+const quarterMs=60000/bpm;
+
+// Delay time from musical note divisions.
+const delayA=quarterMs*profile.delay[0];
+const delayB=quarterMs*profile.delay[1];
+const delayMin=Math.min(delayA,delayB);
+const delayMax=Math.max(delayA,delayB);
+
+// Selected T60 target range.
+const t60Min=profile.t60[0]*vocal.decay;
+const t60Max=profile.t60[1]*vocal.decay;
+
+// Feedback bounds from the exact decay equation.
+const feedbackMin=feedbackFromT60(delayMax,t60Min);
+const feedbackMax=feedbackFromT60(delayMin,t60Max);
+
+// Wet is a production recommendation.
+const wetMin=clamp(profile.wet[0]*vocal.wet,0,100);
+const wetMax=clamp(profile.wet[1]*vocal.wet,0,100);
+
+// Insert delay: preserve the dry path.
+// Send/aux delay: use 100% wet.
+const dry="100% dry signal retained";
+
+const widthMin=clamp(profile.width[0]*vocal.width,0,200);
+const widthMax=clamp(profile.width[1]*vocal.width,0,200);
+
+const depthMin=clamp(profile.depth[0]*vocal.depth,0,100);
+const depthMax=clamp(profile.depth[1]*vocal.depth,0,100);
+
+// Exact tempo-synchronised LFO frequency.
+const rateA=1000/(quarterMs*profile.mod[0]);
+const rateB=1000/(quarterMs*profile.mod[1]);
+
+// Bar length in quarter-note beats.
+const quarterBeatsPerBar=meter===6?3:meter;
+const barMs=quarterMs*quarterBeatsPerBar;
+
+$("summary").textContent=
+`${bpm} BPM · ${$("genre").selectedOptions[0].text} · ${VOCAL_LABELS[vocalKey]}`;
+
+$("beatTime").textContent=`${fmt(quarterMs)} ms`;
+$("eighthTime").textContent=`${fmt(quarterMs/2)} ms`;
+$("barTime").textContent=`${fmt(barMs)} ms (${meter===6?"6/8":meter+"/4"})`;
+
+const delayValue=
+`${range(delayMin,delayMax,"ms",2)}<br><small>${noteName(profile.delay[0])} – ${noteName(profile.delay[1])}</small>`;
+
+const rateValue=
+`${noteName(profile.mod[0])}: ${fmt(rateA,3)} Hz<br>`+
+`${noteName(profile.mod[1])}: ${fmt(rateB,3)} Hz`;
+
+const output=[
+renderParameter("1. Delay Time",delayValue,"Exact BPM subdivision"),
+renderParameter("2. Feedback",range(feedbackMin,feedbackMax,"%",2),`Calculated for T60 ${fmt(t60Min,2)}–${fmt(t60Max,2)} seconds (-60 dB echo decay)`),
+renderParameter("3. Wet",range(wetMin,wetMax,"%",1),"Suggested mix range; adjust by ear"),
+renderParameter("4. Dry",dry,"For an insert delay; on a send, use 100% wet"),
+renderParameter("5. Stereo Width",range(widthMin,widthMax,"%",1),"Suggested width; check mono compatibility"),
+renderParameter("6. Ping-Pong",profile.ping?"ON – suggested":"OFF – suggested","Stereo routing choice, not a BPM calculation"),
+renderParameter("7. Low Cut",range(profile.low[0],profile.low[1],"Hz",0),"Suggested filter range"),
+renderParameter("8. High Cut",range(profile.high[0],profile.high[1],"Hz",0),"Suggested filter range"),
+renderParameter("9. Modulation Depth",range(depthMin,depthMax,"%",1),"Suggested modulation amount"),
+renderParameter("10. Modulation Rate",rateValue,"Exact tempo-synchronised LFO rate")
+];
+
+$("parameterList").innerHTML=output.join("");
+
+$("status").textContent=
+"Calculated. Delay time and synced modulation rate use exact tempo math. Feedback uses the stated -60 dB decay-time model. Other values are suggestions.";
+
+window.currentDelayResult={
+bpm,meter,
+genre:$("genre").selectedOptions[0].text,
+vocal:VOCAL_LABELS[vocalKey],
+quarterMs,barMs,
+delayMin,delayMax,delayNotes:profile.delay,
+t60Min,t60Max,feedbackMin,feedbackMax,
+wetMin,wetMax,dry,
+widthMin,widthMax,
+ping:profile.ping,
+low:profile.low,high:profile.high,
+depthMin,depthMax,
+rateA,rateB,modNotes:profile.mod
+};
+}
+
+function copySettings(){
+
+const r=window.currentDelayResult;
+if(!r)return;
+
+const text=[
+"DR SMART DELAY MACHINE",
+`BPM: ${r.bpm} (quarter-note BPM)`,
+`Time signature: ${r.meter===6?"6/8":r.meter+"/4"}`,
+`Genre: ${r.genre}`,
+`Vocal style: ${r.vocal}`,
+"",
+`Quarter-note duration: ${fmt(r.quarterMs)} ms`,
+`Bar duration: ${fmt(r.barMs)} ms`,
+"",
+"1. Delay Time: "+range(r.delayMin,r.delayMax,"ms",2),
+`Note values: ${noteName(r.delayNotes[0])} to ${noteName(r.delayNotes[1])}`,
+"2. Feedback: "+range(r.feedbackMin,r.feedbackMax,"%",2),
+`T60 target: ${fmt(r.t60Min,2)}–${fmt(r.t60Max,2)} seconds`,
+"3. Wet: "+range(r.wetMin,r.wetMax,"%",1),
+"4. Dry: "+r.dry,
+"5. Stereo Width: "+range(r.widthMin,r.widthMax,"%",1),
+"6. Ping-Pong: "+(r.ping?"ON – suggested":"OFF – suggested"),
+"7. Low Cut: "+range(r.low[0],r.low[1],"Hz",0),
+"8. High Cut: "+range(r.high[0],r.high[1],"Hz",0),
+"9. Modulation Depth: "+range(r.depthMin,r.depthMax,"%",1),
+`10. Modulation Rate: ${noteName(r.modNotes[0])} = ${fmt(r.rateA,3)} Hz; ${noteName(r.modNotes[1])} = ${fmt(r.rateB,3)} Hz`,
+"",
+"FORMULAS",
+"Quarter-note duration (ms) = 60000 / BPM",
+"Delay time (ms) = quarter-note duration × note length in quarter-note beats",
+"Feedback (%) = 100 × 10^(-3 × delay time ms / T60 ms)",
+"T60 is the time for the echo amplitude to decay by 60 dB.",
+"LFO rate (Hz) = 1000 / LFO cycle duration (ms)",
+"",
+"Genre/vocal profiles, wet, width, ping-pong, filters and modulation depth are production suggestions, not values uniquely determined by music theory."
+].join("\n");
+
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text)
+.then(()=>$("status").textContent="Settings copied.")
+.catch(()=>fallbackCopy(text));
+}else{
+fallbackCopy(text);
+}
+}
+
+function fallbackCopy(text){
+const area=document.createElement("textarea");
+area.value=text;
+document.body.appendChild(area);
+area.select();
+try{
+document.execCommand("copy");
+$("status").textContent="Settings copied.";
+}catch{
+$("status").textContent="Copy failed. Select and copy manually.";
+}
+area.remove();
+}
+
+$("generate").addEventListener("click",calculateRecommendations);
+$("copy").addEventListener("click",copySettings);
+
+$("reset").addEventListener("click",()=>{
+$("bpm").value=90;
+$("meter").value="4";
+$("genre").value="rnb";
+$("vocalStyle").value="smooth";
+calculateRecommendations();
+});
+
+$("bpm").addEventListener("keydown",e=>{
+if(e.key==="Enter")calculateRecommendations();
+});
+
+calculateRecommendations();
+</script>
+
+</body>
+</html>

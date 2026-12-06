@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>DR | Smart Reverb Machine</title>
+   <link rel="stylesheet" href="DRstyle.css">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <link rel="shortcut icon" href="DR css/logo.jpeg" style="border-radius: 50%;" type="image/x-icon">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:0px;
+  background:#ffffff;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+.app{max-width:1000px;margin:auto}
+.hero{text-align:center;margin-bottom:30px}
+.eyebrow{color:#000000;font-size:12px;letter-spacing:2px}
+.hero h1{font-size:clamp(26px,4vw,38px);margin:12px 0}
+.hero p{color:#aab5ca;line-height:1.6}
+.panel{
+  background:#ffffff;
+  border:1px solid #263854;
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 10px 35px #0004;
+}
+h2{margin-top:0;font-size:21px}
+.input-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.field{display:block}
+.field-wide{grid-column:1/-1}
+.field span{display:block;font-weight:bold;margin-bottom:9px}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #465779;
+  border-radius:8px;
+  background:#fff;
+  color:#111827;
+  font-size:15px;
+}
+.field small{display:block;color:#000000;margin-top:7px}
+.actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+button{
+  border:0;border-radius:8px;padding:13px 20px;
+  font-weight:bold;cursor:pointer;
+}
+.primary,.copy-btn{background:#2143ff;color:white}
+.secondary{background:#293954;color:white}
+button:hover{filter:brightness(1.2)}
+.error{color:#ff8585;font-size:13px}
+.result-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+}
+.result-heading p{color:#000000}
+.tempo-box{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:22px 0;
+}
+.tempo-box div{
+  background:#0048ff;border:1px solid #273751;
+  border-radius:10px;padding:15px;
+}
+.tempo-box span{display:block;color:#aab5ca;font-size:12px}
+.tempo-box strong{display:block;color:#ffffff;margin-top:8px}
+h3{margin-top:25px}
+.parameter-list{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.parameter{
+  background:#0055ff;border-radius:10px;
+  padding:16px;display:flex;
+  justify-content:space-between;gap:10px;
+}
+.parameter strong{color:#ffffff;text-align:right}
+.note,.status{color:#000000;font-size:12px;line-height:1.7}
+.status{color:#000000;text-align:center}
+footer{text-align:center;color:#77849c;font-size:12px;padding:15px}
+@media(max-width:650px){
+  .input-grid,.parameter-list{grid-template-columns:1fr}
+  .field-wide{grid-column:auto}
+  .tempo-box{grid-template-columns:1fr}
+  .panel{padding:17px}
+  .parameter{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+    <section id="header">
+        <a href="#"><img src="DR css/logo.jpeg" class="logo" alt="logo"></a>
+        <div id="mobile">
+  <button id="menu-btn">&#9776;</button>
+</div>
+        <!-- navbar  -->
+        <div>
+            <ul id="navbar">
+                <button id="close-menu" aria-label="Close menu">&times;</button>
+                <li><a href="index.html" target="_blank">Home</a></li>
+                <li><a href="DR Riyaz.html" target="_blank">             Riyaz</a></li>
+                <li><a href="DR courses.html" target="_blank">            Courses</a></li>   
+                <!-- <li><a href="DR Products user.html" target="_blank">            Products</a></li>    -->
+                <li><a class="active" href="Machines.html" target="_blank">            DR Machines</a></li>   
+                <li><a href="about.html" target="_blank">              About Us</a></li>
+                <li><a href="Contact Us.html" target="_blank">            Contact Us</a></li>
+            </ul>
+        </div>
+    </section>
+<main class="app" id="reverb-machine">
+
+<header class="hero">
+  <div class="eyebrow">DR MUSIC MACHINES</div>
+  <h1>DR REVERB MACHINE</h1>
+  <p>Tempo-aware reverb recommendations for vocals and music production.</p>
+</header>
+
+<section class="panel">
+<h2>Music information</h2>
+
+<div class="input-grid">
+<label class="field">
+<span>Song BPM</span>
+<input id="bpm" type="number" min="20" max="300" step="0.1" value="90">
+<small>Enter a tempo between 20 and 300 BPM.</small>
+</label>
+
+<label class="field">
+<span>Genre</span>
+<select id="genre">
+<option value="pop">Pop</option>
+<option value="hiphop">Hip Hop</option>
+<option value="trap">Trap</option>
+<option value="drill">Drill</option>
+<option value="rnb" selected>R&amp;B</option>
+<option value="soul">Soul</option>
+<option value="jazz">Jazz</option>
+<option value="rock">Rock</option>
+<option value="acoustic">Acoustic</option>
+<option value="ambient">Ambient</option>
+<option value="cinematic">Cinematic</option>
+<option value="edm">EDM</option>
+<option value="house">House</option>
+<option value="techno">Techno</option>
+<option value="dnb">Drum &amp; Bass</option>
+<option value="reggae">Reggae</option>
+<option value="afrobeats">Afrobeats</option>
+<option value="folk">Folk</option>
+<option value="lofi">Lo-Fi</option>
+<option value="punjabi">Punjabi</option>
+<option value="bollywood">Bollywood</option>
+<option value="country">Country</option>
+<option value="gospel">Gospel</option>
+</select>
+</label>
+
+<label class="field field-wide">
+<span>Vocal style</span>
+<select id="vocalStyle">
+<option value="smooth">Smooth / Melodic</option>
+<option value="breathy">Breathy</option>
+<option value="powerful">Powerful</option>
+<option value="aggressive">Aggressive</option>
+<option value="intimate">Soft / Intimate</option>
+<option value="rap">Rap</option>
+<option value="melodicRap">Melodic Rap</option>
+<option value="falsetto">Falsetto</option>
+<option value="layered">Layered / Harmonies</option>
+<option value="spoken">Spoken / Dry</option>
+</select>
+</label>
+</div>
+
+<div class="actions">
+<button id="generate" class="primary">GENERATE REVERB SETTINGS</button>
+<button id="reset" class="secondary">RESET</button>
+</div>
+<p id="error" class="error" role="alert"></p>
+</section>
+
+<section class="panel results" aria-live="polite">
+<div class="result-heading">
+<div>
+<div class="eyebrow">ENGINEER'S STARTING POINT</div>
+<h2>Your recommended settings</h2>
+<p id="summary">90 BPM · R&amp;B · Smooth / Melodic</p>
+</div>
+<button id="copy" class="copy-btn">COPY SETTINGS</button>
+</div>
+
+<div class="tempo-box">
+<div><span>Quarter-note beat</span><strong id="beatTime">666.67 ms</strong></div>
+<div><span>Half-beat</span><strong id="halfBeat">333.33 ms</strong></div>
+<div><span>One bar (4/4)</span><strong id="barTime">2666.67 ms</strong></div>
+</div>
+
+<h3>Reverb parameter ranges</h3>
+<div id="parameterList" class="parameter-list"></div>
+
+<p class="note">
+The exponential decay equation is a universal signal relationship.
+The generated decay target is selected using musical timing and genre
+preferences; it is not a measured room RT60. Room size, damping,
+diffusion, stereo width and wet level are plugin-dependent controls.
+Their ranges are practical starting recommendations, not universal
+acoustic-law outputs.
+</p>
+<p id="status" class="status"></p>
+</section>
+
+<hr>
+
+<footer>© DR Music Machines · Use your ears and the mix context for final decisions.</footer>
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const GENRES = {
+pop:       {beats:[2,4], pre:[0.035,0.075], room:[40,60], damp:[45,65], diff:[70,90], width:[100,125], wet:[10,20], early:[25,45], low:[120,200], high:[8000,12000], mod:[5,18]},
+hiphop:    {beats:[1,3], pre:[0.025,0.065], room:[25,45], damp:[55,75], diff:[55,78], width:[90,115], wet:[6,15], early:[20,40], low:[150,250], high:[7000,10000], mod:[0,12]},
+trap:      {beats:[2,4], pre:[0.035,0.085], room:[30,55], damp:[50,70], diff:[65,85], width:[105,135], wet:[8,19], early:[15,35], low:[160,260], high:[8000,11000], mod:[4,18]},
+drill:     {beats:[1,2], pre:[0.025,0.065], room:[20,42], damp:[55,75], diff:[55,78], width:[90,115], wet:[5,14], early:[18,38], low:[160,260], high:[7000,9500], mod:[0,10]},
+rnb:       {beats:[3,5], pre:[0.040,0.095], room:[45,70], damp:[40,62], diff:[75,92], width:[110,145], wet:[12,24], early:[20,45], low:[100,180], high:[8500,13000], mod:[8,25]},
+soul:      {beats:[3,5], pre:[0.030,0.080], room:[45,70], damp:[40,62], diff:[75,92], width:[105,135], wet:[11,22], early:[25,50], low:[100,180], high:[8500,12000], mod:[5,20]},
+jazz:      {beats:[2,4], pre:[0.015,0.050], room:[35,60], damp:[45,68], diff:[65,85], width:[95,120], wet:[7,16], early:[35,60], low:[90,160], high:[8000,12000], mod:[0,12]},
+rock:      {beats:[2,4], pre:[0.025,0.070], room:[30,55], damp:[50,70], diff:[70,90], width:[100,130], wet:[8,18], early:[30,55], low:[120,220], high:[7500,11000], mod:[3,16]},
+acoustic:  {beats:[2,4], pre:[0.015,0.055], room:[30,55], damp:[45,65], diff:[65,85], width:[90,115], wet:[7,16], early:[35,60], low:[90,160], high:[9000,14000], mod:[0,10]},
+ambient:   {beats:[6,12], pre:[0.060,0.160], room:[75,100], damp:[25,50], diff:[85,100], width:[140,200], wet:[25,50], early:[10,35], low:[80,160], high:[9000,15000], mod:[20,55]},
+cinematic: {beats:[5,10], pre:[0.050,0.140], room:[70,100], damp:[25,50], diff:[85,100], width:[130,180], wet:[20,42], early:[20,45], low:[70,150], high:[9000,15000], mod:[10,35]},
+edm:       {beats:[2,5], pre:[0.035,0.090], room:[35,65], damp:[45,68], diff:[75,95], width:[115,155], wet:[10,23], early:[15,40], low:[140,240], high:[9000,13000], mod:[8,28]},
+house:     {beats:[2,4], pre:[0.030,0.080], room:[30,58], damp:[48,70], diff:[70,90], width:[110,145], wet:[8,19], early:[20,45], low:[130,220], high:[8500,12000], mod:[5,22]},
+techno:    {beats:[2,4], pre:[0.030,0.085], room:[35,60], damp:[45,68], diff:[75,92], width:[110,145], wet:[8,20], early:[15,40], low:[140,240], high:[8500,12000], mod:[8,25]},
+dnb:       {beats:[1,3], pre:[0.020,0.065], room:[25,48], damp:[52,72], diff:[65,85], width:[100,130], wet:[6,16], early:[20,42], low:[150,250], high:[8000,11000], mod:[2,15]},
+reggae:    {beats:[2,4], pre:[0.020,0.060], room:[35,58], damp:[45,68], diff:[65,85], width:[95,125], wet:[8,18], early:[30,55], low:[110,190], high:[8000,11000], mod:[4,18]},
+afrobeats: {beats:[2,4], pre:[0.025,0.070], room:[35,60], damp:[45,68], diff:[70,88], width:[105,135], wet:[8,18], early:[25,48], low:[120,200], high:[8500,12000], mod:[4,18]},
+folk:      {beats:[2,4], pre:[0.015,0.055], room:[30,55], damp:[42,65], diff:[65,85], width:[90,115], wet:[7,16], early:[35,60], low:[90,160], high:[8500,13000], mod:[0,12]},
+lofi:      {beats:[3,5], pre:[0.025,0.075], room:[45,72], damp:[60,82], diff:[60,82], width:[95,125], wet:[10,23], early:[15,38], low:[140,240], high:[5000,8500], mod:[10,32]},
+punjabi:   {beats:[2,4], pre:[0.025,0.075], room:[35,62], damp:[42,65], diff:[70,90], width:[105,140], wet:[9,21], early:[28,52], low:[110,200], high:[8500,12500], mod:[4,20]},
+bollywood: {beats:[3,6], pre:[0.030,0.090], room:[45,75], damp:[35,60], diff:[75,95], width:[110,150], wet:[12,27], early:[30,55], low:[90,180], high:[9000,14000], mod:[8,28]},
+country:   {beats:[2,4], pre:[0.015,0.055], room:[30,55], damp:[42,65], diff:[65,85], width:[95,120], wet:[7,16], early:[35,60], low:[100,170], high:[8500,12500], mod:[0,12]},
+gospel:    {beats:[4,7], pre:[0.030,0.095], room:[55,82], damp:[30,55], diff:[80,98], width:[120,160], wet:[14,30], early:[35,60], low:[90,170], high:[9000,14000], mod:[8,28]}
+};
+
+const VOCALS = {
+smooth:     {decay:1,pre:1,wet:1,damp:1,width:1,early:1},
+breathy:    {decay:.88,pre:.92,wet:.90,damp:1.12,width:1,early:.85},
+powerful:   {decay:.88,pre:1.12,wet:.82,damp:1,width:.92,early:1.12},
+aggressive: {decay:.72,pre:1.08,wet:.72,damp:1.12,width:.90,early:.90},
+intimate:   {decay:.72,pre:.82,wet:.68,damp:1.12,width:.88,early:.82},
+rap:        {decay:.70,pre:1.10,wet:.65,damp:1.12,width:.92,early:.85},
+melodicRap: {decay:.90,pre:1.08,wet:.86,damp:1.05,width:1,early:.92},
+falsetto:   {decay:1.08,pre:.95,wet:.95,damp:1.12,width:1.05,early:.88},
+layered:    {decay:.92,pre:1,wet:.82,damp:1,width:1.12,early:.90},
+spoken:     {decay:.62,pre:.85,wet:.55,damp:1.15,width:.85,early:.75}
+};
+
+const LABELS = {
+smooth:"Smooth / Melodic",
+breathy:"Breathy",
+powerful:"Powerful",
+aggressive:"Aggressive",
+intimate:"Soft / Intimate",
+rap:"Rap",
+melodicRap:"Melodic Rap",
+falsetto:"Falsetto",
+layered:"Layered / Harmonies",
+spoken:"Spoken / Dry"
+};
+
+const PARAMS = [
+["Decay time","decay","s"],
+["Pre-delay","pre","ms"],
+["Room size","room","%"],
+["Damping","damp","%"],
+["Diffusion","diff","%"],
+["Stereo width","width","%"],
+["Wet level","wet","%"],
+["Dry level","dry","%"],
+["Early reflections","early","%"],
+["Low cut","low","Hz"],
+["High cut","high","Hz"],
+["Modulation","mod","%"]
+];
+
+function clamp(v,min,max){
+return Math.min(max,Math.max(min,v));
+}
+
+function roundRange(range,step=1){
+return range.map(v=>Math.round(v/step)*step);
+}
+
+function scaleRange(range,factor,min,max){
+return range.map(v=>clamp(v*factor,min,max));
+}
+
+function rangeText(range,unit,decimals=0){
+return `(${range[0].toFixed(decimals)}–${range[1].toFixed(decimals)}) ${unit}`;
+}
+
+/*
+ UNIVERSAL DIGITAL DECAY RELATIONSHIP
+
+ A(t) = A0 × 10^(-3t / RT60)
+
+ This equation describes exponential amplitude decay.
+ RT60 is the time required for the signal amplitude to fall
+ by 60 dB.
+
+ For a feedback-delay structure:
+ g = 10^(-3 × delayTime / RT60)
+
+ This calculates the feedback coefficient needed for a
+ selected decay target and delay time.
+
+ No room volume or absorption data is used.
+*/
+
+function calculateFeedback(delaySeconds,rt60){
+return Math.pow(10,(-3*delaySeconds)/rt60);
+}
+
+function calculateRecommendations(){
+
+const bpm=Number($("bpm").value);
+const genreKey=$("genre").value;
+const vocalKey=$("vocalStyle").value;
+
+if(!Number.isFinite(bpm)||bpm<20||bpm>300){
+$("error").textContent="Enter a valid BPM between 20 and 300.";
+return;
+}
+
+$("error").textContent="";
+
+const genre=GENRES[genreKey];
+const vocal=VOCALS[vocalKey];
+
+/* Exact BPM calculations */
+const beatMs=60000/bpm;
+const halfBeatMs=beatMs/2;
+const barMs=beatMs*4;
+
+/*
+ Musical decay target:
+ genre beat-count range × exact beat duration.
+ This selects a tempo-related tail length.
+ It is a musical target, not a room RT60 prediction.
+*/
+let decay=[
+(beatMs/1000)*genre.beats[0],
+(beatMs/1000)*genre.beats[1]
+];
+
+decay=scaleRange(decay,vocal.decay,.2,12);
+decay=roundRange(decay,.01);
+
+/*
+ Pre-delay uses exact rhythmic subdivisions.
+ The chosen fractions are musical timing choices.
+ Genre boundaries keep the original practical profile.
+*/
+let pre=[
+Math.max(beatMs/32,genre.pre[0]*1000),
+Math.min(beatMs/16,genre.pre[1]*1000)
+];
+
+if(pre[0]>pre[1]){
+pre=[genre.pre[0]*1000,genre.pre[1]*1000];
+}
+
+pre=scaleRange(pre,vocal.pre,0,250);
+pre=roundRange(pre,1);
+
+/*
+ Feedback coefficient is calculated using the exponential
+ decay equation. It is retained internally as a physical
+ digital-signal calculation, not presented as a plugin knob.
+*/
+const feedback=[
+calculateFeedback(.05,decay[0]),
+calculateFeedback(.05,decay[1])
+];
+
+const room=roundRange(genre.room);
+const damp=roundRange(scaleRange(genre.damp,vocal.damp,0,100));
+const diff=roundRange(genre.diff);
+const width=roundRange(scaleRange(genre.width,vocal.width,0,200));
+const wet=roundRange(scaleRange(genre.wet,vocal.wet,0,100));
+const early=roundRange(scaleRange(genre.early,vocal.early,0,100));
+const low=roundRange(genre.low,10);
+const high=roundRange(genre.high,10);
+const mod=roundRange(genre.mod);
+
+const values={
+decay,pre,room,damp,diff,width,wet,
+dry:[100,100],early,low,high,mod
+};
+
+$("summary").textContent=
+`${bpm} BPM · ${$("genre").selectedOptions[0].text} · ${LABELS[vocalKey]}`;
+
+$("beatTime").textContent=`${beatMs.toFixed(2)} ms`;
+$("halfBeat").textContent=`${halfBeatMs.toFixed(2)} ms`;
+$("barTime").textContent=`${barMs.toFixed(2)} ms`;
+
+$("parameterList").innerHTML=PARAMS.map(([label,key,unit])=>{
+const decimals=key==="decay"?2:0;
+return `<div class="parameter">
+<span>${label}</span>
+<strong>${rangeText(values[key],unit,decimals)}</strong>
+</div>`;
+}).join("");
+
+$("status").textContent=
+"Settings generated. BPM timing is exact; decay follows the selected musical target. Other plugin controls are starting recommendations.";
+
+window.currentReverbResult={
+bpm,
+genre:$("genre").selectedOptions[0].text,
+vocal:LABELS[vocalKey],
+beatMs,halfBeatMs,barMs,values,feedback
+};
+}
+
+function copySettings(){
+
+const result=window.currentReverbResult;
+if(!result)return;
+
+const lines=[
+"DR SMART REVERB MACHINE",
+`BPM: ${result.bpm}`,
+`Genre: ${result.genre}`,
+`Vocal style: ${result.vocal}`,
+"",
+`Quarter-note beat: ${result.beatMs.toFixed(2)} ms`,
+`Half-beat: ${result.halfBeatMs.toFixed(2)} ms`,
+`One bar (4/4): ${result.barMs.toFixed(2)} ms`,
+"",
+"REVERB PARAMETER RANGES",
+...PARAMS.map(([label,key,unit])=>{
+const decimals=key==="decay"?2:0;
+return `${label}: ${rangeText(result.values[key],unit,decimals)}`;
+}),
+"",
+"Calculation: exponential digital decay relationship and tempo-synchronised timing.",
+"Note: Genre and vocal adjustments are creative starting recommendations."
+];
+
+const output=lines.join("\n");
+
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(output)
+.then(()=>$("status").textContent="Settings copied.")
+.catch(()=>fallbackCopy(output));
+}else{
+fallbackCopy(output);
+}
+}
+
+function fallbackCopy(text){
+
+const area=document.createElement("textarea");
+area.value=text;
+document.body.appendChild(area);
+area.select();
+
+try{
+document.execCommand("copy");
+$("status").textContent="Settings copied.";
+}catch{
+$("status").textContent="Copy failed. Select and copy manually.";
+}
+
+area.remove();
+}
+
+$("generate").addEventListener("click",calculateRecommendations);
+$("copy").addEventListener("click",copySettings);
+
+$("reset").addEventListener("click",()=>{
+$("bpm").value=90;
+$("genre").value="rnb";
+$("vocalStyle").value="smooth";
+calculateRecommendations();
+});
+
+$("bpm").addEventListener("keydown",event=>{
+if(event.key==="Enter")calculateRecommendations();
+});
+
+calculateRecommendations();
+</script>
+</body>
+</html>
