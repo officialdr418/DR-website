@@ -1224,6 +1224,62 @@ body {
 }
 
 
+/* Mobile responsive poster */
+
+@media (max-width: 768px) {
+    #poster {
+        height: 60vh;
+        min-height: 350px;
+        width: 100%;
+        padding: 40px 20px;
+        background-size: cover;
+        background-position: center;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    #poster h4 {
+        font-size: 18px;
+    }
+
+    #poster h1 {
+        font-size: 24px;
+        padding-bottom: 10px;
+    }
+
+    #poster h2 {
+        font-size: 20px;
+    }
+
+    #poster li a {
+        font-size: 14px;
+        padding: 7px 12px;
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+    #poster {
+        height: 50vh;
+        min-height: 300px;
+        padding: 25px 15px;
+        background-position: center;
+    }
+
+    #poster h4 {
+        font-size: 15px;
+    }
+
+    #poster h1 {
+        font-size: 21px;
+    }
+
+    #poster h2 {
+        font-size: 17px;
+    }
+}
+
 
 
 
