@@ -148,154 +148,75 @@ canvas {
 }
 
 @media (max-width: 768px) {
-  
-    :root{
-  --black: #000;
-  --white: #ffffff;
-  --blue: #3b82f6;
-  --grey: #94a3b8;
-  --alice: aliceblue;
-  --yellow: #facc15;
-  --accent: #6ee7b7;
-  --bg-1: #071026;
-  --card: #0b1220;
-  --muted: #94a3b8;
-  --good: #22c55e;
-  --bad: #ef4444;
-}
-html {
-  height: 100%;
-  margin: 0;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
-  color: #e6eef6;
-}
 
-#riyaz {
+  #riyaz {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content:center;
-    height: 126vh;
-    position: relative;
-    /* top: 70px; */
-}
+    justify-content: flex-start;
+    height: auto;
+    min-height: 100vh;
+    padding: 15px 0;
+    box-sizing: border-box;
+  }
 
-#riyaz .app {
-  width: 960px;
-  max-width: 95vw;
-  background-color:rgb(66, 66, 255);
-  border-radius: 12px;
-  padding: 8px;
-  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 18px;
-   display: flex;
+  #riyaz .app {
+    width: 94%;
+    max-width: 100%;
+    height: auto;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
     flex-direction: column;
-}
-#riyaz .controls {
-  background: rgb(254, 254, 254);
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.03);
-}
+    gap: 12px;
+  }
 
-#riyaz .controls img{
-    height: 1cm;
-    width: 1cm;
-    border-radius: 50%;
-}
+  #riyaz .controls {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+  }
 
-#riyaz .controls h2 { color: black; }
-
-#riyaz .mic-controls {
-    display:flex;
-    gap:10px; 
-    align-items:center; 
-    margin-top:8px; 
-}
-
-#riyaz .mic-btn {
-  background-color:rgb(66, 66, 255);
-  border: 1px solid rgba(110,231,183,0.18);
-  width:44px; height:44px; border-radius:10px;
-  display:inline-grid; place-items:center;
-  cursor:pointer; color:var(--accent); font-size:18px;
-}
-#riyaz .mic-btn:disabled { 
-    opacity:0.34; 
-    cursor:not-allowed; 
-}
-
-#riyaz .mic-btn.active { 
-    box-shadow: 0 6px 20px rgba(34,197,94,0.25); 
-}
-
-#riyaz .mic-btn.stop { 
-    color: var(--bad); 
-    border-color: rgba(0, 0, 0, 0.543); 
-}
-
-label { display:block; font-size:13px; color:rgb(0, 0, 0); margin-top:10px; }
-
-select, input[type="range"] { width:100%; margin-top:6px; }
-
-#riyaz .small { 
-    font-size:13px; 
-    color:black; 
-    margin-top:6px; 
-}
-
-#riyaz .stat { 
-    margin-top:10px; 
-    padding:8px; 
-    border-radius:8px; 
-    background:rgba(255,255,255,0.02); 
-    font-size:13px; color:#3b31f9; 
-}
-
-#riyaz .display { 
-    padding:4px; 
-    border-radius:10px; 
+  #riyaz .display {
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
     background: white;
-    border:1px solid rgba(255,255,255,0.03); 
-    width: 99%;
-}
+  }
 
-#riyaz .canvas-wrap {
-  position:relative;
-  height:670px;
-  border-radius:8px;
-  background: #2b2b35;
-  overflow:hidden;
-}
-canvas { 
-    width:100%; 
-    height:100%; 
-    display:block; 
-}
+  /* Responsive pitch canvas */
+  #riyaz .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    min-height: 350px;
+    max-height: 65vh;
+    border-radius: 8px;
+    overflow: hidden;
+  }
 
-#riyaz .pointer {
-  position:absolute;
-  left:50%;
-  width:14px; height:14px;
-  border-radius:50%;
-  transform:translate(-50%,-50%);
-  background: #FFC83D;
-  pointer-events:none;
-  transition: top 0.06s linear;
-  z-index:6;
-}
-#riyaz #analytics {
-  margin-top:10px;
-  padding:8px;
-  background:rgb(0, 0, 0);
-  border-radius:8px;
-  display:none;
-  font-size:13px;
-}
+  #riyaz canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
 
-  
+  #riyaz .pointer {
+    position: absolute;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  #riyaz #analytics {
+    margin-top: 10px;
+    padding: 8px;
+    font-size: 13px;
+  }
 }
 
   </style>
