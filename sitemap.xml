@@ -1,36 +1,31 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/</loc>
-    </url>
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/DR%20Riyaz.html</loc>
-    </url>
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/DR%20courses.html</loc>
-    </url>
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/Machines.html</loc>
-    </url>
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/revmac.html</loc>
-    </url>
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/delmac.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/about.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/Contact%20Us.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/DR-website/Privacy-policy.html</loc>
-    </url>
-
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/</loc>
+  </url>
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/DR%20Riyaz.html</loc>
+  </url>
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/DR%20courses.html</loc>
+  </url>
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/Machines.html</loc>
+  </url>
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/revmac.html</loc>
+  </url>
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/delmac.html</loc>
+  </url>
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/about.html</loc>
+  </url>
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/Contact%20Us.html</loc>
+  </url>
+  <url>
+    <loc>https://officialdr418.github.io/DR-website/Privacy-policy.html</loc>
+  </url>
 </urlset>
