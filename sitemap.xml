@@ -1,40 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-    <url>
-        <loc>https://officialdr418.github.io/</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/DR%20Riyaz.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/DR%20courses.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/Machines.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/revmac.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/delmac.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/about.html</loc>
-    </url>
-
-    <url>
-        <loc>https://officialdr418.github.io/Contact%20Us.html</loc>
-    </url>
-    <url>
-        <loc>https://officialdr418.github.io/Privacy-policy.html</loc>
-    </url>
-
+  <url>
+       <loc>https://officialdr418.github.io/</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/index.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/DR%20Riyaz.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/DR%20courses.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/Machines.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/about.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/Contact%20Us.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/Privacy-policy.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/revmac.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/delmac.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/commac.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://officialdr418.github.io/DR%20Products%20user.html</loc>
+       <lastmod>2026-12-09T11:29:16+00:00</lastmod>
+       <priority>0.5120</priority>
+  </url>
 </urlset>
