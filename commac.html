@@ -1,104 +1,550 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9347187730669677"
-     crossorigin="anonymous"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DR | Best Journey to World Of Music |</title>
-    <link rel="stylesheet" href="DRstyle.css">
-    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
-    <link rel="shortcut icon" href="certificates/logo 2.jpg" style="border-radius: 50%;" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>DR Smart Compression Machine | DR</title>
+<meta name="description" content="DR Smart Compression Machine calculates tempo-aware compressor settings for genres and vocal styles.">
+<meta name="keywords" content="DR Compression Machine, Compressor Calculator, Vocal Compression, BPM Compressor Settings">
+<link rel="canonical" href="https://officialdr418.github.io/comac.html">
+<link rel="stylesheet" href="DRstyle.css">
+<link rel="shortcut icon" href="certificates/logo 2.jpg" type="image/x-icon">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111827;font-family:Arial,sans-serif}
+.app{max-width:1000px;margin:auto;padding:16px}
+.hero{text-align:center;margin:24px 0 30px}
+.eyebrow{color:#111827;font-size:12px;letter-spacing:2px}
+.hero h1{font-size:clamp(26px,4vw,38px);margin:12px 0;color:#111827}
+.hero p{color:#64748b;line-height:1.6}
+.panel{background:#fff;border:1px solid #d7deeb;border-radius:16px;padding:25px;margin-bottom:22px;box-shadow:0 10px 35px #0001}
+h2{margin-top:0;font-size:21px;color:#111827}
+.input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:block}
+.field-wide{grid-column:1/-1}
+.field span{display:block;font-weight:bold;margin-bottom:9px;color:#172033}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#111827;font-size:15px}
+.field small{display:block;color:#64748b;margin-top:7px;line-height:1.45}
+.actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:13px 20px;font-weight:bold;cursor:pointer}
+.primary,.copy-btn{background:#2143ff;color:#fff}
+.secondary{background:#293954;color:#fff}
+button:hover{filter:brightness(1.12)}
+.error{color:#dc2626;font-size:13px}
+.result-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.result-heading p{color:#475569}
+.tempo-box{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.tempo-box div{background:#064bdb;border-radius:10px;padding:15px;color:#fff}
+.tempo-box span{display:block;color:#dbeafe;font-size:12px}
+.tempo-box strong{display:block;color:#fff;margin-top:8px}
+.parameter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.parameter{background:#0755e8;color:#fff;border-radius:10px;padding:16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.parameter span{line-height:1.45}
+.parameter strong{text-align:right;white-space:normal}
+.parameter small{display:block;font-weight:normal;opacity:.9;margin-top:5px;line-height:1.4}
+.note,.status{color:#475569;font-size:12px;line-height:1.7}
+.status{text-align:center}
+.formula{background:#f1f5f9;border-radius:10px;padding:15px;color:#334155;font-size:13px;line-height:1.8}
+footer{text-align:center;color:#64748b;font-size:12px;padding:15px}
+
+@media(max-width:650px){
+.input-grid,.parameter-list{grid-template-columns:1fr}
+.field-wide{grid-column:auto}
+.tempo-box{grid-template-columns:1fr}
+.panel{padding:17px}
+.parameter{font-size:13px}
+}
+</style>
 </head>
+
 <body>
-    <!-- scripting -->
-    <script src="Script.js"></script>
 
-    <!-- logo  -->
-    <section id="header">
-        <a href="#"><img src="certificates/logo 2.jpg" class="logo" alt="logo"></a>
-        <div id="mobile">
-  <button id="menu-btn">&#9776;</button>
+<section id="header">
+<a href="#"><img src="certificates/logo 2.jpg" class="logo" alt="DR logo"></a>
+<div id="mobile">
+<button id="menu-btn">&#9776;</button>
 </div>
-        <!-- navbar  -->
-        <div>
-            <ul id="navbar">
-                <button id="close-menu" aria-label="Close menu">&times;</button>
-                <li><a href="index.html" target="_blank">Home</a></li>
-                <li><a href="DR Riyaz.html" target="_blank">             Riyaz</a></li>
-                <li><a href="DR courses.html" target="_blank">            Courses</a></li>   
-                <li><a href="DR Products user.html" target="_blank">            Products</a></li>   
-                <li><a class="active" href="Machines.html" target="_blank">            DR Machines</a></li>   
-                <li><a href="about.html" target="_blank">              About Us</a></li>
-                <li><a href="Contact Us.html" target="_blank">            Contact Us</a></li>
-            </ul>
-        </div>
-    </section>
+<div>
+<ul id="navbar">
+<button id="close-menu" aria-label="Close menu">&times;</button>
+<li><a href="index.html" target="_blank">Home</a></li>
+<li><a href="DR Riyaz.html" target="_blank">Riyaz</a></li>
+<li><a href="DR courses.html" target="_blank">Courses</a></li>
+<li><a class="active" href="Machines.html" target="_blank">DR Machines</a></li>
+<li><a href="about.html" target="_blank">About Us</a></li>
+<li><a href="Contact Us.html" target="_blank">Contact Us</a></li>
+</ul>
+</div>
+</section>
 
-    <div>
-        <h1>Other machines are coming soon...</h1>
-    </div>
+<main class="app" id="compression-machine">
 
-   
+<header class="hero">
+<div class="eyebrow">DR MUSIC MACHINES</div>
+<h1>SMART COMPRESSION MACHINE</h1>
+<p>Tempo-aware compressor calculations and genre/vocal starting points.</p>
+</header>
+
+<section class="panel">
+<h2>Music and audio information</h2>
+
+<div class="input-grid">
+
+<label class="field">
+<span>Song BPM</span>
+<input id="bpm" type="number" min="20" max="300" step="0.1" value="90">
+<small>Quarter-note BPM. Enter a value from 20 to 300.</small>
+</label>
+
+<label class="field">
+<span>Time signature</span>
+<select id="meter">
+<option value="4" selected>4/4</option>
+<option value="3">3/4</option>
+<option value="6">6/8 (quarter-note BPM)</option>
+<option value="2">2/4</option>
+</select>
+<small>Used to calculate bar duration.</small>
+</label>
+
+<label class="field">
+<span>Genre</span>
+<select id="genre">
+<option value="pop">Pop</option>
+<option value="hiphop">Hip Hop</option>
+<option value="trap">Trap</option>
+<option value="drill">Drill</option>
+<option value="rnb" selected>R&amp;B</option>
+<option value="soul">Soul</option>
+<option value="jazz">Jazz</option>
+<option value="rock">Rock</option>
+<option value="acoustic">Acoustic</option>
+<option value="ambient">Ambient</option>
+<option value="cinematic">Cinematic</option>
+<option value="edm">EDM</option>
+<option value="house">House</option>
+<option value="techno">Techno</option>
+<option value="dnb">Drum &amp; Bass</option>
+<option value="reggae">Reggae</option>
+<option value="afrobeats">Afrobeats</option>
+<option value="folk">Folk</option>
+<option value="lofi">Lo-Fi</option>
+<option value="punjabi">Punjabi</option>
+<option value="bollywood">Bollywood</option>
+<option value="country">Country</option>
+<option value="gospel">Gospel</option>
+</select>
+</label>
+
+<label class="field">
+<span>Vocal style</span>
+<select id="vocalStyle">
+<option value="smooth">Smooth / Melodic</option>
+<option value="breathy">Breathy</option>
+<option value="powerful">Powerful</option>
+<option value="aggressive">Aggressive</option>
+<option value="intimate">Soft / Intimate</option>
+<option value="rap">Rap</option>
+<option value="melodicRap">Melodic Rap</option>
+<option value="falsetto">Falsetto</option>
+<option value="layered">Layered / Harmonies</option>
+<option value="spoken">Spoken / Dry</option>
+</select>
+</label>
+
+<label class="field">
+<span>Input peak level (dBFS)</span>
+<input id="inputPeak" type="number" min="-60" max="0" step="0.1" value="-8">
+<small>Measure the uncompressed vocal peak in your DAW.</small>
+</label>
+
+<label class="field">
+<span>Target gain reduction (dB)</span>
+<input id="targetGR" type="number" min="0.5" max="18" step="0.1" value="4">
+<small>Desired gain reduction at the entered peak level.</small>
+</label>
+
+<label class="field field-wide">
+<span>Compressor use</span>
+<select id="useType">
+<option value="vocal" selected>Vocal insert compressor</option>
+<option value="bus">Vocal bus / group</option>
+<option value="parallel">Parallel compression (blend)</option>
+</select>
+<small>Changes the suggested ratio and blend approach.</small>
+</label>
+
+</div>
+
+<div class="actions">
+<button id="generate" class="primary">GENERATE COMPRESSION SETTINGS</button>
+<button id="reset" class="secondary">RESET</button>
+</div>
+
+<p id="error" class="error" role="alert"></p>
+</section>
+
+<section class="panel results" aria-live="polite">
+
+<div class="result-heading">
+<div>
+<div class="eyebrow">ENGINEER'S STARTING POINT</div>
+<h2>Your recommended settings</h2>
+<p id="summary">90 BPM · R&amp;B · Smooth / Melodic</p>
+</div>
+<button id="copy" class="copy-btn">COPY SETTINGS</button>
+</div>
+
+<div class="tempo-box">
+<div>
+<span>Quarter-note duration</span>
+<strong id="beatTime">666.67 ms</strong>
+</div>
+<div>
+<span>Sixteenth-note duration</span>
+<strong id="sixteenthTime">166.67 ms</strong>
+</div>
+<div>
+<span>One bar duration</span>
+<strong id="barTime">2666.67 ms</strong>
+</div>
+</div>
+
+<h3>Compressor parameters</h3>
+<div id="parameterList" class="parameter-list"></div>
+
+<p class="note" id="thresholdNote"></p>
+
+
+<p class="note">
+Important: BPM provides exact note-duration calculations, but compressor attack/release are not universally dictated by music theory. Genre and vocal profiles are practical starting-point assumptions. Threshold is calculated from your entered peak level, ratio and target gain reduction. Always check the actual vocal, loudness, transients and pumping by ear.
+</p>
+
+<p id="status" class="status"></p>
+</section>
 
 <hr>
 
-    <footer class="section-p1">
-        <div class="col">
-            <img class="logo" src="certificates/logo 2.jpg" alt="DR">
-            <h4>Contact us</h4>
-            <p>
-                <strong>Email:</strong>
-                drsarajdhillon19@gmail.com
-            </p>
-            <p>
-                <strong>Instagram:</strong>
-                
-dr.official418
-            </p>
-            <div class="follow">
-                <h4>Follow Us</h4>
-                <div class="icon">
-                    <i herf="" class="fab fa-instagram"></i>
-                    <i class="fab fa-youtube"></i>
-                </div>
-            </div>
-        </div>
+<footer>© DR Music Machines · Use your ears and the mix context for final decisions.</footer>
 
-        <div class="col">
-            <h4>About Us</h4>
-            <a href="about.html">About Us</a>
-            <a href="about.html">Services prices</a>
-            <a href="about.html">Music production</a>
-            <a href="about.html">Mixing & Mastering</a>
-            <a href="Contact Us.html">Contact  Us</a>
-        </div>
-        
-        <div class="col">
-            <h4>My account</h4>
-            <a href="Contact Us.html">Sign in</a>
-            <a href="Contact Us.html">Help</a>
-            <a href="Privacy-policy.html">Privacy Policy</a>
-        </div>
+</main>
 
-        <div class="copyright">
-            <p>© 2026,DR - Best journey to world of MUSIC</p>
-        </div>
-    </footer>
+<script>
+"use strict";
 
-    <script>
-const menuBtn = document.getElementById("menu-btn");
-const navbar = document.getElementById("navbar");
-const closeMenu = document.getElementById("close-menu");
+const $ = id => document.getElementById(id);
 
-menuBtn.addEventListener("click", () => {
-  navbar.classList.toggle("active");
+/* Genre profiles: engineering starting points, not universal rules.
+   Release values are quarter-note beat fractions. */
+
+const GENRES = {
+
+pop:{ratio:3,gr:3.5,attack:[12,25],releaseBeats:[0.25,0.5],knee:6,hpf:90},
+hiphop:{ratio:4,gr:4.5,attack:[5,15],releaseBeats:[0.125,0.25],knee:3,hpf:110},
+trap:{ratio:4,gr:4.5,attack:[4,12],releaseBeats:[0.125,0.25],knee:3,hpf:120},
+drill:{ratio:4,gr:4,attack:[3,10],releaseBeats:[0.125,0.25],knee:2,hpf:120},
+rnb:{ratio:3,gr:3.5,attack:[15,30],releaseBeats:[0.25,0.75],knee:6,hpf:85},
+soul:{ratio:2.5,gr:3,attack:[18,35],releaseBeats:[0.25,0.75],knee:6,hpf:80},
+jazz:{ratio:2,gr:2.5,attack:[20,40],releaseBeats:[0.5,1],knee:9,hpf:75},
+rock:{ratio:4,gr:4.5,attack:[8,20],releaseBeats:[0.25,0.5],knee:4,hpf:100},
+acoustic:{ratio:2.5,gr:2.5,attack:[20,40],releaseBeats:[0.5,1],knee:9,hpf:75},
+ambient:{ratio:2,gr:2,attack:[25,50],releaseBeats:[0.75,1.5],knee:12,hpf:70},
+cinematic:{ratio:2.5,gr:3,attack:[20,45],releaseBeats:[0.5,1],knee:9,hpf:70},
+edm:{ratio:4,gr:4,attack:[5,15],releaseBeats:[0.125,0.5],knee:3,hpf:100},
+house:{ratio:3,gr:3.5,attack:[10,25],releaseBeats:[0.25,0.5],knee:4,hpf:100},
+techno:{ratio:4,gr:4,attack:[5,18],releaseBeats:[0.25,0.5],knee:3,hpf:100},
+dnb:{ratio:4,gr:4.5,attack:[3,12],releaseBeats:[0.125,0.25],knee:3,hpf:110},
+reggae:{ratio:2.5,gr:3,attack:[15,30],releaseBeats:[0.25,0.75],knee:6,hpf:85},
+afrobeats:{ratio:3,gr:3.5,attack:[10,25],releaseBeats:[0.25,0.5],knee:5,hpf:95},
+folk:{ratio:2.5,gr:2.5,attack:[18,35],releaseBeats:[0.5,1],knee:8,hpf:80},
+lofi:{ratio:3,gr:3.5,attack:[8,25],releaseBeats:[0.25,0.75],knee:6,hpf:110},
+punjabi:{ratio:3.5,gr:4,attack:[8,20],releaseBeats:[0.25,0.5],knee:4,hpf:100},
+bollywood:{ratio:3,gr:3.5,attack:[12,28],releaseBeats:[0.25,0.75],knee:6,hpf:85},
+country:{ratio:2.5,gr:2.5,attack:[18,35],releaseBeats:[0.5,1],knee:8,hpf:80},
+gospel:{ratio:3,gr:3.5,attack:[15,30],releaseBeats:[0.25,0.75],knee:6,hpf:85}
+
+};
+
+const VOCALS = {
+
+smooth:{ratio:1,gr:1,attack:1,release:1,knee:1},
+breathy:{ratio:0.85,gr:0.75,attack:1.25,release:1.15,knee:1.25},
+powerful:{ratio:1.15,gr:1.2,attack:0.8,release:0.9,knee:0.9},
+aggressive:{ratio:1.25,gr:1.2,attack:0.65,release:0.8,knee:0.8},
+intimate:{ratio:0.8,gr:0.7,attack:1.25,release:1.1,knee:1.3},
+rap:{ratio:1.25,gr:1.25,attack:0.65,release:0.8,knee:0.75},
+melodicRap:{ratio:1.1,gr:1.05,attack:0.85,release:0.95,knee:0.95},
+falsetto:{ratio:0.85,gr:0.8,attack:1.2,release:1.1,knee:1.2},
+layered:{ratio:0.9,gr:0.85,attack:1.1,release:1.1,knee:1.15},
+spoken:{ratio:1.15,gr:1,attack:0.75,release:0.85,knee:0.8}
+
+};
+
+const VOCAL_LABELS = {
+smooth:"Smooth / Melodic",
+breathy:"Breathy",
+powerful:"Powerful",
+aggressive:"Aggressive",
+intimate:"Soft / Intimate",
+rap:"Rap",
+melodicRap:"Melodic Rap",
+falsetto:"Falsetto",
+layered:"Layered / Harmonies",
+spoken:"Spoken / Dry"
+};
+
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const fmt=(x,d=2)=>Number(x).toFixed(d);
+const range=(a,b,u,d=1)=>`${fmt(a,d)}–${fmt(b,d)} ${u}`;
+
+function addParam(label,value,detail=""){
+return `<div class="parameter">
+<span>${label}${detail?`<small>${detail}</small>`:""}</span>
+<strong>${value}</strong>
+</div>`;
+}
+
+function calculate(){
+
+const bpm=Number($("bpm").value);
+const meter=Number($("meter").value);
+const peak=Number($("inputPeak").value);
+const desiredGR=Number($("targetGR").value);
+
+const genreKey=$("genre").value;
+const vocalKey=$("vocalStyle").value;
+const useType=$("useType").value;
+
+if(!Number.isFinite(bpm)||bpm<20||bpm>300){
+$("error").textContent="Enter a valid BPM between 20 and 300.";
+return;
+}
+
+if(!Number.isFinite(peak)||peak>0||peak< -60){
+$("error").textContent="Input peak must be between -60 and 0 dBFS.";
+return;
+}
+
+if(!Number.isFinite(desiredGR)||desiredGR<0.5||desiredGR>18){
+$("error").textContent="Target gain reduction must be between 0.5 and 18 dB.";
+return;
+}
+
+$("error").textContent="";
+
+const p=GENRES[genreKey];
+const v=VOCALS[vocalKey];
+
+const quarterMs=60000/bpm;
+const sixteenthMs=quarterMs/4;
+
+const ratio=clamp(
+p.ratio*v.ratio*
+(useType==="bus"?0.75:useType==="parallel"?1.35:1),
+1.2,12
+);
+
+const gr=clamp(
+desiredGR*v.gr*
+(useType==="bus"?0.7:useType==="parallel"?1.25:1),
+0.5,18
+);
+
+const attackMin=clamp(p.attack[0]*v.attack,0.1,100);
+const attackMax=clamp(p.attack[1]*v.attack,0.1,150);
+
+const releaseMin=quarterMs*p.releaseBeats[0]*v.release;
+const releaseMax=quarterMs*p.releaseBeats[1]*v.release;
+
+const knee=clamp(p.knee*v.knee,0,24);
+
+/* Static compressor equation:
+   GR = (input - threshold) * (1 - 1/ratio) */
+
+const threshold=peak-(gr/(1-(1/ratio)));
+
+const makeup=gr*0.5;
+
+const barBeats=meter===6?3:meter;
+const barMs=quarterMs*barBeats;
+
+const blend=useType==="parallel"
+?"Start with 20–40% compressed signal blended with dry"
+:"Use 100% processed signal on an insert";
+
+const ratioLabel=useType==="bus"
+?"Gentler bus starting point"
+:useType==="parallel"
+?"Stronger parallel-compression starting point"
+:"Vocal insert starting point";
+
+const releaseNote=
+`${fmt(p.releaseBeats[0],3)}–${fmt(p.releaseBeats[1],3)} quarter-note beats`;
+
+$("summary").textContent=
+`${bpm} BPM · ${$("genre").selectedOptions[0].text} · ${VOCAL_LABELS[vocalKey]} · ${$("useType").selectedOptions[0].text}`;
+
+$("beatTime").textContent=fmt(quarterMs)+" ms";
+$("sixteenthTime").textContent=fmt(sixteenthMs)+" ms";
+
+$("barTime").textContent=
+`${fmt(barMs)} ms (${meter===6?"6/8":meter+"/4"})`;
+
+const out=[
+
+addParam("1. Threshold",fmt(threshold,2)+" dBFS",
+`Calculated from input peak ${fmt(peak,1)} dBFS and target GR ${fmt(gr,1)} dB`),
+
+addParam("2. Ratio",fmt(ratio,2)+":1",ratioLabel),
+
+addParam("3. Attack",range(attackMin,attackMax,"ms",1),
+"Genre/vocal engineering starting range; not fixed by BPM"),
+
+addParam("4. Release",range(releaseMin,releaseMax,"ms",1),
+`Tempo-synchronised from ${releaseNote}`),
+
+addParam("5. Knee",fmt(knee,1)+" dB",
+"Suggested soft-knee width"),
+
+addParam("6. Target gain reduction",fmt(gr,1)+" dB",
+"Desired reduction at the entered peak level"),
+
+addParam("7. Makeup gain",fmt(makeup,1)+" dB",
+"Approximate loudness compensation; level-match by ear"),
+
+addParam("8. Sidechain high-pass",p.hpf+" Hz",
+"Suggested detector filter to reduce low-frequency pumping"),
+
+addParam("9. Blend / mix",blend,
+"Parallel setting is a blend recommendation, not a compressor law"),
+
+addParam("10. Output / safety","Level-match; avoid clipping",
+"Check true peak and loudness after compression")
+
+];
+
+$("parameterList").innerHTML=out.join("");
+
+$("thresholdNote").textContent=
+`Threshold model: at the entered peak level, the static compressor curve predicts approximately ${fmt(gr,2)} dB gain reduction. Real compressors differ due to detector type, knee shape, RMS/peak behaviour, lookahead and program material.`;
+
+$("formulaBox").innerHTML=
+
+`Quarter-note duration = 60,000 ÷ BPM = ${fmt(quarterMs)} ms<br>`+
+`Release time = quarter-note duration × selected beat fraction × vocal profile multiplier<br>`+
+`Threshold = input peak − [target gain reduction ÷ (1 − 1 ÷ ratio)]<br>`+
+`Makeup gain starting estimate = target gain reduction × 0.5<br>`+
+`Bar duration = quarter-note duration × ${barBeats} quarter-note beats`;
+
+window.currentCompressionResult={
+bpm,meter,peak,desiredGR,
+genre:$("genre").selectedOptions[0].text,
+vocal:VOCAL_LABELS[vocalKey],
+use:$("useType").selectedOptions[0].text,
+quarterMs,sixteenthMs,barMs,
+threshold,ratio,attackMin,attackMax,
+releaseMin,releaseMax,knee,gr,makeup,hpf:p.hpf,blend
+};
+
+$("status").textContent=
+"Calculated. Tempo divisions and threshold model are mathematical; profile values are suggested starting points.";
+
+}
+
+function copySettings(){
+
+const r=window.currentCompressionResult;
+if(!r)return;
+
+const lines=[
+
+"DR SMART COMPRESSION MACHINE",
+`BPM: ${r.bpm}`,
+`Time signature: ${r.meter===6?"6/8":r.meter+"/4"}`,
+`Genre: ${r.genre}`,
+`Vocal style: ${r.vocal}`,
+`Compressor use: ${r.use}`,
+
+"",
+
+`Input peak: ${fmt(r.peak,1)} dBFS`,
+`Target gain reduction: ${fmt(r.gr,1)} dB`,
+`Threshold: ${fmt(r.threshold,2)} dBFS`,
+`Ratio: ${fmt(r.ratio,2)}:1`,
+`Attack: ${range(r.attackMin,r.attackMax,"ms",1)}`,
+`Release: ${range(r.releaseMin,r.releaseMax,"ms",1)}`,
+`Knee: ${fmt(r.knee,1)} dB`,
+`Makeup gain estimate: ${fmt(r.makeup,1)} dB`,
+`Sidechain HPF: ${r.hpf} Hz`,
+`Blend: ${r.blend}`,
+
+"",
+
+"FORMULAS",
+"Quarter-note duration (ms) = 60000 / BPM",
+"Release (ms) = quarter-note duration × beat fraction × vocal multiplier",
+"Threshold = input peak − [target GR / (1 − 1 / ratio)]",
+"Makeup gain estimate = target GR × 0.5",
+"Genre/vocal profiles are engineering starting points, not universal theory laws."
+
+].join("\n");
+
+if(navigator.clipboard?.writeText){
+navigator.clipboard.writeText(lines)
+.then(()=>$("status").textContent="Settings copied.")
+.catch(()=>fallbackCopy(lines));
+}
+else{
+fallbackCopy(lines);
+}
+
+}
+
+function fallbackCopy(t){
+
+const a=document.createElement("textarea");
+a.value=t;
+document.body.appendChild(a);
+a.select();
+
+try{
+document.execCommand("copy");
+$("status").textContent="Settings copied.";
+}
+catch{
+$("status").textContent="Copy failed; select and copy manually.";
+}
+
+a.remove();
+
+}
+
+$("generate").addEventListener("click",calculate);
+$("copy").addEventListener("click",copySettings);
+
+$("reset").addEventListener("click",()=>{
+
+$("bpm").value=90;
+$("meter").value="4";
+$("genre").value="rnb";
+$("vocalStyle").value="smooth";
+$("inputPeak").value="-8";
+$("targetGR").value="4";
+$("useType").value="vocal";
+
+calculate();
+
 });
 
-closeMenu.addEventListener("click", () => {
-  navbar.classList.remove("active");
+$("bpm").addEventListener("keydown",e=>{
+if(e.key==="Enter")calculate();
 });
+
+calculate();
+
 </script>
 </body>
 </html>
-

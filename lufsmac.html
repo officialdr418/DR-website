@@ -1,96 +1,628 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DR | Best Journey to World Of Music |</title>
-    <link rel="stylesheet" href="DRstyle.css">
-    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
-    <link rel="shortcut icon" href="DR css/logo.jpeg" style="border-radius: 50%;" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DR Smart LUFS Machine | DR</title>
+<meta name="description" content="DR Smart LUFS Machine for audio loudness analysis, integrated LUFS, BPM and genre guidance.">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,sans-serif}
+.app{max-width:1000px;margin:auto;padding:18px}
+header{text-align:center;padding:28px 10px}
+header h1{font-size:clamp(26px,5vw,40px);margin:10px 0}
+header p{color:#64748b;line-height:1.6}
+.panel{background:#fff;border:1px solid #dce3ef;border-radius:15px;padding:22px;margin-bottom:20px;box-shadow:0 6px 24px #00000009}
+h2{margin-top:0;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:block}
+.field span{display:block;font-weight:bold;margin-bottom:8px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white;color:#172033}
+input[type=file]{padding:10px}
+small,.note{display:block;color:#64748b;line-height:1.5;margin-top:7px;font-size:12px}
+.wide{grid-column:1/-1}
+button{padding:13px 20px;border:0;border-radius:8px;background:#2143ff;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.metric{background:#0b4bdc;color:white;border-radius:11px;padding:18px}
+.metric span{display:block;color:#dbeafe;font-size:13px}
+.metric strong{display:block;font-size:27px;margin-top:9px;overflow-wrap:anywhere}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result{padding:15px;border-radius:9px;background:#eef3ff}
+.result span{display:block;color:#64748b;font-size:12px}
+.result strong{display:block;margin-top:7px;font-size:19px}
+.status{margin-top:14px;color:#334155;line-height:1.6}
+.error{color:#dc2626}
+.formula{background:#f1f5f9;padding:15px;border-radius:9px;line-height:1.8;font-size:13px;overflow-wrap:anywhere}
+footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+@media(max-width:650px){
+.grid,.metrics,.result-grid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+.panel{padding:16px}
+}
+</style>
 </head>
+
 <body>
-    <!-- scripting -->
-    <script src="Script.js"></script>
+<main class="app">
 
-    <!-- logo  -->
-    <section id="header">
-        <a href="#"><img src="DR css/logo.jpeg" class="logo" alt="logo"></a>
-        <div id="mobile">
-  <button id="menu-btn">&#9776;</button>
+<header>
+<div>DR MUSIC MACHINES</div>
+<h1>SMART LUFS MACHINE</h1>
+<p>Audio loudness measurement · Genre guidance · Vocal profile · BPM calculator</p>
+</header>
+
+<section class="panel">
+<h2>1. Audio analysis</h2>
+
+<div class="grid">
+
+<label class="field wide">
+<span>Upload your audio file</span>
+<input type="file" id="audioFile" accept="audio/*">
+<small>Upload a WAV, MP3 or another browser-supported audio format. Audio is analysed locally in your browser.</small>
+</label>
+
+<label class="field">
+<span>Genre</span>
+<select id="genre">
+<option>Pop</option>
+<option>Hip Hop</option>
+<option>Trap</option>
+<option>Drill</option>
+<option>R&amp;B</option>
+<option>Soul</option>
+<option>Jazz</option>
+<option>Rock</option>
+<option>Acoustic</option>
+<option>Ambient</option>
+<option>Cinematic</option>
+<option>EDM</option>
+<option>House</option>
+<option>Techno</option>
+<option>Drum &amp; Bass</option>
+<option>Reggae</option>
+<option>Afrobeats</option>
+<option>Folk</option>
+<option>Lo-Fi</option>
+<option>Punjabi</option>
+<option>Bollywood</option>
+<option>Country</option>
+<option>Gospel</option>
+</select>
+</label>
+
+<label class="field">
+<span>Vocal style</span>
+<select id="vocal">
+<option>Smooth / Melodic</option>
+<option>Breathy</option>
+<option>Powerful</option>
+<option>Aggressive</option>
+<option>Soft / Intimate</option>
+<option>Rap</option>
+<option>Melodic Rap</option>
+<option>Falsetto</option>
+<option>Layered / Harmonies</option>
+<option>Spoken</option>
+<option>Instrumental / No vocal</option>
+</select>
+</label>
+
+<label class="field">
+<span>BPM</span>
+<input type="number" id="bpm" min="20" max="300" value="90" step="0.1">
+<small>Used for musical timing, not for deriving LUFS.</small>
+</label>
+
+<label class="field">
+<span>Time signature</span>
+<select id="meter">
+<option value="4">4/4</option>
+<option value="3">3/4</option>
+<option value="2">2/4</option>
+<option value="6">6/8 (quarter-note BPM)</option>
+</select>
+</label>
+
+<label class="field">
+<span>Reference target LUFS</span>
+<select id="target">
+<option value="-14">-14 LUFS — common streaming reference</option>
+<option value="-16">-16 LUFS — quieter reference</option>
+<option value="-18">-18 LUFS — more headroom</option>
+<option value="-23">-23 LUFS — EBU broadcast reference</option>
+<option value="-12">-12 LUFS — louder reference</option>
+<option value="-9">-9 LUFS — very loud reference</option>
+<option value="custom">Custom target</option>
+</select>
+</label>
+
+<label class="field" id="customWrap" style="display:none">
+<span>Custom LUFS target</span>
+<input type="number" id="customTarget" value="-14" min="-40" max="0" step="0.1">
+</label>
+
 </div>
-        <!-- navbar  -->
-        <div>
-            <ul id="navbar">
-                <button id="close-menu" aria-label="Close menu">&times;</button>
-                <li><a href="index.html" target="_blank">Home</a></li>
-                <li><a href="DR Riyaz.html" target="_blank">             Riyaz</a></li>
-                <li><a href="DR courses.html" target="_blank">            Courses</a></li>   
-                <li><a href="DR Products user.html" target="_blank">            Products</a></li>   
-                <li><a class="active" href="Machines.html" target="_blank">            DR Machines</a></li>   
-                <li><a href="about.html" target="_blank">              About Us</a></li>
-                <li><a href="Contact Us.html" target="_blank">            Contact Us</a></li>
-            </ul>
-        </div>
-    </section>
 
-   
+<div class="actions">
+<button id="analyse">ANALYSE AUDIO</button>
+<button id="reset" type="button">RESET</button>
+</div>
 
-<hr>
+<p id="status" class="status" aria-live="polite">Upload an audio file to begin.</p>
+</section>
 
-    <footer class="section-p1">
-        <div class="col">
-            <img class="logo" src="DR css/logo.jpeg" alt="DR">
-            <h4>Contact us</h4>
-            <p>
-                <strong>Email:</strong>
-                drsarajdhillon19@gmail.com
-            </p>
-            <p>
-                <strong>Instagram:</strong>
-                saraj_singh1914
-            </p>
-            <div class="follow">
-                <h4>Follow Us</h4>
-                <div class="icon">
-                    <i herf="" class="fab fa-instagram"></i>
-                    <i class="fab fa-youtube"></i>
-                </div>
-            </div>
-        </div>
+<section class="panel">
+<h2>2. Measured loudness</h2>
 
-        <div class="col">
-            <h4>About Us</h4>
-            <a href="about.html">About Us</a>
-            <a href="about.html">Services prices</a>
-            <a href="about.html">Music production</a>
-            <a href="about.html">Mixing & Mastering</a>
-            <a href="Contact Us.html">Contact  Us</a>
-        </div>
-        
-        <div class="col">
-            <h4>My account</h4>
-            <a href="Contact Us.html">Sign in</a>
-            <a href="Contact Us.html">Help</a>
-        </div>
+<div class="metrics">
+<div class="metric">
+<span>Integrated loudness</span>
+<strong id="integrated">— LUFS</strong>
+</div>
+<div class="metric">
+<span>Sample peak</span>
+<strong id="peak">— dBFS</strong>
+</div>
+</div>
 
-        <div class="copyright">
-            <p>© 2026,DR - Best journey to world of MUSIC</p>
-        </div>
-    </footer>
+<div class="result-grid">
+<div class="result">
+<span>Selected target</span>
+<strong id="targetDisplay">-14 LUFS</strong>
+</div>
+<div class="result">
+<span>Difference from target</span>
+<strong id="difference">— LU</strong>
+</div>
+<div class="result">
+<span>Suggested static gain change</span>
+<strong id="gain">— dB</strong>
+</div>
+<div class="result">
+<span>Peak after suggested gain</span>
+<strong id="predictedPeak">— dBFS</strong>
+</div>
+</div>
 
-    <script>
-const menuBtn = document.getElementById("menu-btn");
-const navbar = document.getElementById("navbar");
-const closeMenu = document.getElementById("close-menu");
+<p class="note">
+The gain change is a mathematical estimate to reach the selected integrated LUFS target. It does not perform compression, limiting or loudness normalization. Check the resulting peak and dynamics before exporting.
+</p>
+</section>
 
-menuBtn.addEventListener("click", () => {
-  navbar.classList.toggle("active");
+<section class="panel">
+<h2>3. BPM and musical timing</h2>
+
+<div class="result-grid">
+<div class="result">
+<span>Quarter-note duration</span>
+<strong id="quarter">— ms</strong>
+</div>
+<div class="result">
+<span>Eighth-note duration</span>
+<strong id="eighth">— ms</strong>
+</div>
+<div class="result">
+<span>Sixteenth-note duration</span>
+<strong id="sixteenth">— ms</strong>
+</div>
+<div class="result">
+<span>Bar duration</span>
+<strong id="bar">— ms</strong>
+</div>
+</div>
+
+<p class="note">
+These are exact tempo calculations. BPM does not mathematically determine the integrated loudness of a recording.
+</p>
+</section>
+
+<section class="panel">
+<h2>4. Genre and vocal guidance</h2>
+<div class="formula" id="guidance">
+Choose a genre and vocal style to view production guidance.
+</div>
+<p class="note">
+Genre and vocal selections help describe the production context. They do not alter the audio measurement or establish an official LUFS target.
+</p>
+</section>
+
+<section class="panel">
+<h2>5. Measurement method</h2>
+<div class="formula">
+1. Decode uploaded audio.<br>
+2. Resample audio to 48 kHz for the measurement filter.<br>
+3. Apply K-weighting filters.<br>
+4. Calculate mean-square energy in 400 ms blocks.<br>
+5. Use 75% block overlap.<br>
+6. Apply the -70 LUFS absolute gate.<br>
+7. Apply the -10 LU relative gate.<br>
+8. Calculate integrated loudness from the remaining blocks.
+</div>
+
+<p class="note">
+This implementation is intended as an educational stereo/mono loudness analyser. It does not implement every channel layout or every conformance test of a certified ITU-R BS.1770 meter. Sample peak is not true peak (dBTP), and this version does not calculate official Loudness Range (LRA).
+</p>
+</section>
+
+<footer>© DR Music Machines · DR</footer>
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const guidance = {
+"Pop":"Keep vocal intelligibility and consistent dynamics. Compare the chorus and verse loudness.",
+"Hip Hop":"Check vocal presence, kick and bass balance. Do not use loudness alone to judge impact.",
+"Trap":"Check 808 and kick interaction, vocal clarity and low-frequency headroom.",
+"Drill":"Pay attention to bass transients, vocal intelligibility and dense arrangement sections.",
+"R&B":"Preserve vocal expression and smooth dynamics. Compare quiet verses with louder choruses.",
+"Soul":"Preserve expressive vocal dynamics and avoid unnecessary loudness processing.",
+"Jazz":"Dynamic range and transient preservation are often important.",
+"Rock":"Check drum transients, guitar density and vocal clarity.",
+"Acoustic":"Preserve natural dynamics and instrument detail.",
+"Ambient":"Allow space and dynamic movement; check quiet passages.",
+"Cinematic":"Consider scene dynamics and intended playback system.",
+"EDM":"Check kick and bass headroom, sustained sections and transitions.",
+"House":"Check kick consistency, bass relationship and groove.",
+"Techno":"Check sustained energy and low-frequency balance.",
+"Drum & Bass":"Check sub-bass, kick and transient clarity.",
+"Reggae":"Preserve groove and balance the bass with the vocal.",
+"Afrobeats":"Check percussion, bass movement and vocal balance.",
+"Folk":"Preserve natural performance dynamics and instrument detail.",
+"Lo-Fi":"Check noise, saturation and the balance between texture and clarity.",
+"Punjabi":"Check vocal presence, dhol/percussion transients and bass balance.",
+"Bollywood":"Check vocal and arrangement balance across changing sections.",
+"Country":"Preserve vocal clarity and acoustic instrument dynamics.",
+"Gospel":"Preserve vocal dynamics and layered harmony clarity."
+};
+
+const vocalGuidance = {
+"Smooth / Melodic":"Listen for consistent phrases without removing expression.",
+"Breathy":"Check quiet phrase audibility and noise between phrases.",
+"Powerful":"Check loud syllables and transient peaks.",
+"Aggressive":"Check harshness and sudden level changes.",
+"Soft / Intimate":"Check low-level detail and room noise.",
+"Rap":"Check consonant clarity, phrase consistency and plosive peaks.",
+"Melodic Rap":"Check both sung and spoken phrase transitions.",
+"Falsetto":"Check quiet high notes and phrase consistency.",
+"Layered / Harmonies":"Check summed vocal level and phase relationships.",
+"Spoken":"Check consistent speech intelligibility.",
+"Instrumental / No vocal":"Focus on instrument balance and arrangement dynamics."
+};
+
+function getTarget(){
+const val=$("target").value;
+if(val==="custom") return Number($("customTarget").value);
+return Number(val);
+}
+
+function updateGuidance(){
+const g=$("genre").value;
+const v=$("vocal").value;
+$("guidance").textContent=guidance[g]+" "+vocalGuidance[v];
+}
+
+function updateTiming(){
+const bpm=Number($("bpm").value);
+const meter=Number($("meter").value);
+
+if(!Number.isFinite(bpm)||bpm<20||bpm>300){
+$("quarter").textContent="Invalid BPM";
+return;
+}
+
+const q=60000/bpm;
+const barBeats=meter===6?3:meter;
+
+$("quarter").textContent=q.toFixed(2)+" ms";
+$("eighth").textContent=(q/2).toFixed(2)+" ms";
+$("sixteenth").textContent=(q/4).toFixed(2)+" ms";
+$("bar").textContent=(q*barBeats).toFixed(2)+" ms";
+}
+
+$("target").addEventListener("change",()=>{
+$("customWrap").style.display=$("target").value==="custom"?"block":"none";
+updateResults();
 });
 
-closeMenu.addEventListener("click", () => {
-  navbar.classList.remove("active");
+$("customTarget").addEventListener("input",updateResults);
+$("genre").addEventListener("change",updateGuidance);
+$("vocal").addEventListener("change",updateGuidance);
+$("bpm").addEventListener("input",updateTiming);
+$("meter").addEventListener("change",updateTiming);
+
+let measured=null;
+
+function updateResults(){
+const t=getTarget();
+$("targetDisplay").textContent=Number.isFinite(t)?t.toFixed(1)+" LUFS":"Invalid target";
+
+if(!measured||!Number.isFinite(t))return;
+
+const delta=t-measured.integrated;
+const predicted=measured.peak+delta;
+
+$("difference").textContent=(measured.integrated-t>=0?"+":"")+
+(measured.integrated-t).toFixed(2)+" LU";
+
+$("gain").textContent=(delta>=0?"+":"")+delta.toFixed(2)+" dB";
+$("predictedPeak").textContent=predicted.toFixed(2)+" dBFS";
+}
+
+function db(x){
+return x>0?10*Math.log10(x):-Infinity;
+}
+
+/* Biquad filter, direct form II transposed */
+
+function filterChannel(input,b,a){
+const output=new Float64Array(input.length);
+let z1=0,z2=0;
+
+for(let i=0;i<input.length;i++){
+const x=input[i];
+const y=b[0]*x+z1;
+z1=b[1]*x-a[1]*y+z2;
+z2=b[2]*x-a[2]*y;
+output[i]=y;
+}
+return output;
+}
+
+function kWeight(input){
+/* ITU-R BS.1770 K-weighting coefficients at 48 kHz.
+   Stage 1: high-frequency shelf.
+   Stage 2: RLB high-pass. */
+
+const shelfB=[
+1.53512485958697,
+-2.69169618940638,
+1.19839281085285
+];
+
+const shelfA=[
+1,
+-1.69065929318241,
+0.73248077421585
+];
+
+const highB=[1,-2,1];
+
+const highA=[
+1,
+-1.99004745483398,
+0.99007225036621
+];
+
+return filterChannel(
+filterChannel(input,shelfB,shelfA),
+highB,
+highA
+);
+}
+
+async function resampleTo48k(buffer){
+
+if(buffer.sampleRate===48000)return buffer;
+
+const length=Math.ceil(buffer.duration*48000);
+const offline=new OfflineAudioContext(
+buffer.numberOfChannels,
+length,
+48000
+);
+
+const source=offline.createBufferSource();
+source.buffer=buffer;
+source.connect(offline.destination);
+source.start(0);
+
+return await offline.startRendering();
+}
+
+function calculateIntegrated(buffer){
+
+const sampleRate=buffer.sampleRate;
+const channels=buffer.numberOfChannels;
+
+if(channels>2){
+throw new Error("This version supports mono and stereo files only.");
+}
+
+const weighted=[];
+
+for(let c=0;c<channels;c++){
+weighted.push(kWeight(buffer.getChannelData(c)));
+}
+
+const blockSize=Math.round(sampleRate*0.4);
+const hop=Math.round(blockSize*0.25);
+
+if(weighted[0].length<blockSize){
+throw new Error("Audio must be at least 400 ms long.");
+}
+
+const blockPowers=[];
+
+for(let start=0;start+blockSize<=weighted[0].length;start+=hop){
+
+let total=0;
+
+for(let c=0;c<channels;c++){
+
+const data=weighted[c];
+let sum=0;
+
+for(let i=start;i<start+blockSize;i++){
+sum+=data[i]*data[i];
+}
+
+const meanSquare=sum/blockSize;
+
+/* Mono and stereo front-channel weights are 1.0. */
+total+=meanSquare;
+}
+
+blockPowers.push(total);
+}
+
+const blockLUFS=blockPowers.map(p=>
+-0.691+10*Math.log10(Math.max(p,1e-20))
+);
+
+/* First, absolute gate at -70 LUFS. */
+
+const absolute=blockPowers.filter((p,i)=>
+blockLUFS[i]>-70
+);
+
+if(!absolute.length){
+throw new Error("No audio blocks passed the absolute loudness gate.");
+}
+
+const meanAbsolute=
+absolute.reduce((a,b)=>a+b,0)/absolute.length;
+
+const absoluteLUFS=
+-0.691+10*Math.log10(Math.max(meanAbsolute,1e-20));
+
+/* Relative gate is 10 LU below absolute-gated loudness. */
+
+const relativeThreshold=absoluteLUFS-10;
+
+const gated=blockPowers.filter((p,i)=>
+blockLUFS[i]>-70 && blockLUFS[i]>relativeThreshold
+);
+
+if(!gated.length){
+throw new Error("No audio blocks passed the relative loudness gate.");
+}
+
+const finalMean=
+gated.reduce((a,b)=>a+b,0)/gated.length;
+
+const integrated=
+-0.691+10*Math.log10(Math.max(finalMean,1e-20));
+
+/* Sample peak: this is NOT true peak. */
+
+let maxSample=0;
+
+for(let c=0;c<channels;c++){
+const data=buffer.getChannelData(c);
+
+for(let i=0;i<data.length;i++){
+maxSample=Math.max(maxSample,Math.abs(data[i]));
+}
+}
+
+const samplePeak=maxSample>0?
+20*Math.log10(maxSample):-Infinity;
+
+return {
+integrated,
+peak:samplePeak,
+blocks:blockPowers.length,
+gatedBlocks:gated.length,
+sampleRate,
+channels
+};
+}
+
+async function analyse(){
+
+const file=$("audioFile").files[0];
+
+if(!file){
+$("status").textContent="Please upload an audio file first.";
+$("status").className="status error";
+return;
+}
+
+$("analyse").disabled=true;
+$("status").textContent="Reading and analysing audio...";
+$("status").className="status";
+
+try{
+
+const AudioContextClass=
+window.AudioContext||window.webkitAudioContext;
+
+if(!AudioContextClass){
+throw new Error("Web Audio API is not supported in this browser.");
+}
+
+const context=new AudioContextClass();
+
+const arrayBuffer=await file.arrayBuffer();
+
+const decoded=await context.decodeAudioData(arrayBuffer);
+
+await context.close();
+
+const audio48=await resampleTo48k(decoded);
+
+const result=calculateIntegrated(audio48);
+
+measured=result;
+
+$("integrated").textContent=result.integrated.toFixed(2)+" LUFS";
+
+$("peak").textContent=Number.isFinite(result.peak)?
+result.peak.toFixed(2)+" dBFS":"-Infinity dBFS";
+
+updateResults();
+
+$("status").textContent=
+`Analysis complete. ${result.channels} channel(s), ${result.sampleRate} Hz, ${result.blocks} measurement blocks, ${result.gatedBlocks} blocks retained after gating.`;
+
+}catch(err){
+
+$("status").textContent="Analysis error: "+err.message;
+$("status").className="status error";
+
+}finally{
+$("analyse").disabled=false;
+}
+}
+
+$("analyse").addEventListener("click",analyse);
+
+$("reset").addEventListener("click",()=>{
+$("audioFile").value="";
+$("genre").selectedIndex=0;
+$("vocal").selectedIndex=0;
+$("bpm").value=90;
+$("meter").value="4";
+$("target").value="-14";
+$("customWrap").style.display="none";
+
+measured=null;
+
+$("integrated").textContent="— LUFS";
+$("peak").textContent="— dBFS";
+$("difference").textContent="— LU";
+$("gain").textContent="— dB";
+$("predictedPeak").textContent="— dBFS";
+$("status").textContent="Upload an audio file to begin.";
+$("status").className="status";
+
+updateTiming();
+updateGuidance();
+updateResults();
 });
+
+updateTiming();
+updateGuidance();
+updateResults();
+
 </script>
 </body>
 </html>
-
