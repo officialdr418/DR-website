@@ -78,6 +78,19 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:15px}
 <li><a href="Contact Us.html" target="_blank">Contact Us</a></li>
 </ul>
 </div>
+<script>
+const menuBtn = document.getElementById("menu-btn");
+const navbar = document.getElementById("navbar");
+const closeMenu = document.getElementById("close-menu");
+
+menuBtn.addEventListener("click", () => {
+  navbar.classList.toggle("active");
+});
+
+closeMenu.addEventListener("click", () => {
+  navbar.classList.remove("active");
+});
+</script>
 </section>
 
 <main class="app" id="compression-machine">
